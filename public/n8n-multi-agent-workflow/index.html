@@ -33,7 +33,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap top"><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a>
 <nav id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Our work</a><a href="/#guides">Resources</a><a href="/about/">About</a></nav>
-<a class="btn dark nav-cta" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+<a class="btn dark nav-cta" href="#contact"><span class="cta-wide">Discuss a project</span><span class="cta-mini">Contact</span><span aria-hidden="true">↗</span></a>
 <button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
 </div></header>
 <main id="main">
@@ -44,11 +44,11 @@
 <p><a class="source" href="https://github.com/binary-exe/ai-automation-portfolio/tree/efccb35a0225b43c7aa559453f24e28d234d6943/01-aetherflow-multi-agent-pipeline">View the workflow and its design notes on GitHub ↗</a></p>
 <h2>Why split the work?</h2>
 <p>Research can happen before a writer has anything to say. A reply might arrive days later and change what should happen next. Keeping those jobs separate means an incoming reply can change the lead record without restarting research or triggering another introduction.</p>
-<div class="tablebox"><table><caption>How the published workflow is organised</caption><thead><tr><th>Stage</th><th>Input and decision</th><th>Record change</th></tr></thead><tbody>
-<tr><td>Intake</td><td>Extract fields, normalise them and look up a possible duplicate.</td><td>Create a record only when it passes the checks.</td></tr>
-<tr><td>Qualifier</td><td>Look up the company website when the initial description is insufficient.</td><td>Save the assessment and segment.</td></tr>
-<tr><td>Writer</td><td>Read the segment playbook and prior messages. Prepare structured output for validation.</td><td>Update the lead after the send step.</td></tr>
-<tr><td>Reply handler</td><td>Match the sender, look up history and classify the reply.</td><td>Choose a branch for opt-out, an absence, a draft or another permitted response.</td></tr>
+<div class="tablebox"><table><caption>How the published workflow is organised</caption><thead><tr><th scope="col">Stage</th><th scope="col">Input and decision</th><th scope="col">Record change</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Intake</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Extract fields, normalise them and look up a possible duplicate.</td><td><span class="col-label" aria-hidden="true">Record change</span>Create a record only when it passes the checks.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Qualifier</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Look up the company website when the initial description is insufficient.</td><td><span class="col-label" aria-hidden="true">Record change</span>Save the assessment and segment.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Writer</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Read the segment playbook and prior messages. Prepare structured output for validation.</td><td><span class="col-label" aria-hidden="true">Record change</span>Update the lead after the send step.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Reply handler</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Match the sender, look up history and classify the reply.</td><td><span class="col-label" aria-hidden="true">Record change</span>Choose a branch for opt-out, an absence, a draft or another permitted response.</td></tr>
 </tbody></table></div>
 <h2>Follow one example reply</h2>
 <p>Imagine a contact writes, “I’m away until Monday. Please remove me from your list.” A model might recognise an absence and propose another attempt next week. The opt-out should take priority.</p>

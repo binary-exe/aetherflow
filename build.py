@@ -102,7 +102,7 @@ def common(slug, p):
     heading = f"""<a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap top">{BRAND_LINK}
 <nav id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Our work</a><a href="/#guides">Resources</a><a href="/about/">About</a></nav>
-<a class="btn dark nav-cta" href="{target}">Discuss a project {ARROW}</a>
+<a class="btn dark nav-cta" href="{target}"><span class="cta-wide">Discuss a project</span><span class="cta-mini">Contact</span>{ARROW}</a>
 <button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
 </div></header>"""
     footer = f"""<footer><div class="wrap">

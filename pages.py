@@ -43,11 +43,11 @@ add('n8n-automation', 'Service', 'n8n workflow automation',
 <p>Start with the tools you already have. If one CRM can complete the whole job, keep it there. n8n is useful when a single enquiry needs information from a form, an external API, an inbox and a CRM, each with different failure modes.</p>
 <h2>Example scope for client onboarding</h2>
 <p>An agency marks a deal as won in HubSpot. It needs a project in the delivery system and a checklist in Airtable, then a message for the account lead. The project must exist exactly once, even if the CRM repeats the event.</p>
-<div class="tablebox"><table><caption>Acceptance tests for a handover</caption><thead><tr><th>Test input</th><th>Expected behaviour</th></tr></thead><tbody>
-<tr><td>New deal with all required fields</td><td>Create the project, save its ID on the deal and notify the account lead.</td></tr>
-<tr><td>Same event delivered twice</td><td>Reuse the stored project ID. Send no duplicate notification.</td></tr>
-<tr><td>Missing start date</td><td>Ask the deal owner for the date before creating the project.</td></tr>
-<tr><td>Project created, CRM write fails</td><td>Reconcile using the deal ID before resuming the incomplete write.</td></tr></tbody></table></div>
+<div class="tablebox"><table><caption>Acceptance tests for a handover</caption><thead><tr><th scope="col">Test input</th><th scope="col">Expected behaviour</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Test input</span>New deal with all required fields</td><td><span class="col-label" aria-hidden="true">Expected behaviour</span>Create the project, save its ID on the deal and notify the account lead.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Test input</span>Same event delivered twice</td><td><span class="col-label" aria-hidden="true">Expected behaviour</span>Reuse the stored project ID. Send no duplicate notification.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Test input</span>Missing start date</td><td><span class="col-label" aria-hidden="true">Expected behaviour</span>Ask the deal owner for the date before creating the project.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Test input</span>Project created, CRM write fails</td><td><span class="col-label" aria-hidden="true">Expected behaviour</span>Reconcile using the deal ID before resuming the incomplete write.</td></tr></tbody></table></div>
 <h2>Can you repair an existing workflow?</h2>
 <p>Yes. Share a redacted workflow export and one example of a failed run. We trace the last successful step, reproduce the failure with test records and check what happens on a retry. We can separate fixes to the existing flow from changes that need a new design.</p>
 <h2>What do we own afterwards?</h2>
@@ -121,11 +121,11 @@ add('ai-automation-services', 'Service', 'Direct implementation',
     """
 <h2>Where should we start?</h2>
 <p>Pick a process that happens frequently, has a clear owner and produces an outcome you can check. A slow handoff between a shared inbox and a CRM is easier to evaluate than a broad request to “add AI to sales”.</p>
-<div class="tablebox"><table><caption>Choose a first workflow</caption><thead><tr><th>Current problem</th><th>First build</th><th>Measure</th></tr></thead><tbody>
-<tr><td>Demo requests sit unassigned</td><td><a href="/hubspot-automation/">CRM routing</a> with a fallback queue</td><td>Time to first owner</td></tr>
-<tr><td>Staff re-read long email threads</td><td><a href="/ai-agent-development/">A triage agent</a> that drafts a summary and action</td><td>Review minutes and missed escalations</td></tr>
-<tr><td>Weekly reports require spreadsheet joins</td><td><a href="/ai-reporting/">A reporting pipeline</a> with agreed metrics</td><td>Preparation time and reconciliation errors</td></tr>
-<tr><td>Client onboarding repeats data entry</td><td><a href="/n8n-automation/">An n8n integration</a> with duplicate checks</td><td>Duplicate projects and manual corrections</td></tr>
+<div class="tablebox"><table><caption>Choose a first workflow</caption><thead><tr><th scope="col">Current problem</th><th scope="col">First build</th><th scope="col">Measure</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Current problem</span>Demo requests sit unassigned</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/hubspot-automation/">CRM routing</a> with a fallback queue</td><td><span class="col-label" aria-hidden="true">Measure</span>Time to first owner</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Current problem</span>Staff re-read long email threads</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/ai-agent-development/">A triage agent</a> that drafts a summary and action</td><td><span class="col-label" aria-hidden="true">Measure</span>Review minutes and missed escalations</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Current problem</span>Weekly reports require spreadsheet joins</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/ai-reporting/">A reporting pipeline</a> with agreed metrics</td><td><span class="col-label" aria-hidden="true">Measure</span>Preparation time and reconciliation errors</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Current problem</span>Client onboarding repeats data entry</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/n8n-automation/">An n8n integration</a> with duplicate checks</td><td><span class="col-label" aria-hidden="true">Measure</span>Duplicate projects and manual corrections</td></tr>
 </tbody></table></div>
 <h2>What happens during an automation audit?</h2>
 <p>We map the current process together, identify steps a rule can handle and isolate the parts that need judgement. We compare the likely value of saved time with implementation and operating costs. Use the <a href="/automation-roi-calculator/">automation calculator</a> to test your own assumptions first.</p>
@@ -144,11 +144,11 @@ add('n8n-multi-agent-workflow', 'Article', 'A three-agent n8n workflow',
 <p><a class="source" href="https://github.com/binary-exe/ai-automation-portfolio/tree/efccb35a0225b43c7aa559453f24e28d234d6943/01-aetherflow-multi-agent-pipeline">View the workflow and its design notes on GitHub ↗</a></p>
 <h2>Why split the work?</h2>
 <p>Research can happen before a writer has anything to say. A reply might arrive days later and change what should happen next. Keeping those jobs separate means an incoming reply can change the lead record without restarting research or triggering another introduction.</p>
-<div class="tablebox"><table><caption>How the published workflow is organised</caption><thead><tr><th>Stage</th><th>Input and decision</th><th>Record change</th></tr></thead><tbody>
-<tr><td>Intake</td><td>Extract fields, normalise them and look up a possible duplicate.</td><td>Create a record only when it passes the checks.</td></tr>
-<tr><td>Qualifier</td><td>Look up the company website when the initial description is insufficient.</td><td>Save the assessment and segment.</td></tr>
-<tr><td>Writer</td><td>Read the segment playbook and prior messages. Prepare structured output for validation.</td><td>Update the lead after the send step.</td></tr>
-<tr><td>Reply handler</td><td>Match the sender, look up history and classify the reply.</td><td>Choose a branch for opt-out, an absence, a draft or another permitted response.</td></tr>
+<div class="tablebox"><table><caption>How the published workflow is organised</caption><thead><tr><th scope="col">Stage</th><th scope="col">Input and decision</th><th scope="col">Record change</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Intake</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Extract fields, normalise them and look up a possible duplicate.</td><td><span class="col-label" aria-hidden="true">Record change</span>Create a record only when it passes the checks.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Qualifier</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Look up the company website when the initial description is insufficient.</td><td><span class="col-label" aria-hidden="true">Record change</span>Save the assessment and segment.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Writer</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Read the segment playbook and prior messages. Prepare structured output for validation.</td><td><span class="col-label" aria-hidden="true">Record change</span>Update the lead after the send step.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Stage</span>Reply handler</td><td><span class="col-label" aria-hidden="true">Input and decision</span>Match the sender, look up history and classify the reply.</td><td><span class="col-label" aria-hidden="true">Record change</span>Choose a branch for opt-out, an absence, a draft or another permitted response.</td></tr>
 </tbody></table></div>
 <h2>Follow one example reply</h2>
 <p>Imagine a contact writes, “I’m away until Monday. Please remove me from your list.” A model might recognise an absence and propose another attempt next week. The opt-out should take priority.</p>
@@ -168,11 +168,11 @@ add('hubspot-vs-n8n', 'Article', 'HubSpot workflows vs n8n',
     """
 <h2>Compare the same lead in two setups</h2>
 <p>A buyer asks for a demo. You have the buyer’s work email, country and free-text message. The important question is where the information needed to assign the lead lives.</p>
-<div class="tablebox"><table><caption>Choose where the decision belongs</caption><thead><tr><th>Requirement</th><th>Start with</th><th>Reason</th></tr></thead><tbody>
-<tr><td>Keep a known account owner or rotate among eligible reps</td><td>HubSpot</td><td>The owner and team are already in the CRM. Check that your subscription supports rotation.</td></tr>
-<tr><td>Read a territory from an external system, then assign the record</td><td>Both</td><td>n8n retrieves and validates the territory. HubSpot owns the assignment.</td></tr>
-<tr><td>Create a project, send an alert and recover from a failed write</td><td>n8n</td><td>Each external step needs its own success check and recovery path.</td></tr>
-<tr><td>Classify an ambiguous message</td><td>Review queue</td><td>Have a person resolve borderline cases before letting an AI classification trigger a write.</td></tr>
+<div class="tablebox"><table><caption>Choose where the decision belongs</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Start with</th><th scope="col">Reason</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Keep a known account owner or rotate among eligible reps</td><td><span class="col-label" aria-hidden="true">Start with</span>HubSpot</td><td><span class="col-label" aria-hidden="true">Reason</span>The owner and team are already in the CRM. Check that your subscription supports rotation.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Read a territory from an external system, then assign the record</td><td><span class="col-label" aria-hidden="true">Start with</span>Both</td><td><span class="col-label" aria-hidden="true">Reason</span>n8n retrieves and validates the territory. HubSpot owns the assignment.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Create a project, send an alert and recover from a failed write</td><td><span class="col-label" aria-hidden="true">Start with</span>n8n</td><td><span class="col-label" aria-hidden="true">Reason</span>Each external step needs its own success check and recovery path.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Classify an ambiguous message</td><td><span class="col-label" aria-hidden="true">Start with</span>Review queue</td><td><span class="col-label" aria-hidden="true">Reason</span>Have a person resolve borderline cases before letting an AI classification trigger a write.</td></tr>
 </tbody></table></div>
 <h2>What can break when both run?</h2>
 <p>Suppose n8n reads a new contact and starts a territory lookup. A sales manager assigns that contact while the lookup runs. A delayed update could erase the manager’s choice. Give the owner field one writer. Let n8n send the territory and let HubSpot check for an existing owner just before assignment.</p>

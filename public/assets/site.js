@@ -8,9 +8,16 @@ if (menu && nav) {
   };
   menu.hidden = false;
   nav.classList.add('enhanced');
-  menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', () => {
+    const opening = menu.getAttribute('aria-expanded') !== 'true';
+    setMenu(opening);
+    if (opening) nav.querySelector('a').focus({preventScroll: true});
+  });
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
@@ -29,10 +36,10 @@ if (lead) {
   lead.elements.sourceHost.value = first;
   try {
     if (first || !sessionStorage.getItem('af-page')) {
-      sessionStorage.setItem('af-page', location.pathname);
+      sessionStorage.setItem('af-page', lead.elements.page.value);
       sessionStorage.setItem('af-source', first);
     }
-    lead.elements.entryPage.value = sessionStorage.getItem('af-page') || location.pathname;
+    lead.elements.entryPage.value = sessionStorage.getItem('af-page') || lead.elements.page.value;
     lead.elements.sourceHost.value = sessionStorage.getItem('af-source') || '';
   } catch { /* Native form submission works with storage disabled. */ }
   // Netlify handles the POST and success redirect. Never infer delivery from a click.

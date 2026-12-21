@@ -33,7 +33,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap top"><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a>
 <nav id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Our work</a><a href="/#guides">Resources</a><a href="/about/">About</a></nav>
-<a class="btn dark nav-cta" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+<a class="btn dark nav-cta" href="#contact"><span class="cta-wide">Discuss a project</span><span class="cta-mini">Contact</span><span aria-hidden="true">↗</span></a>
 <button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
 </div></header>
 <main id="main">
@@ -43,11 +43,11 @@
 <p class="lead">Keep routing in HubSpot when the necessary fields, rules and actions already live there. Add n8n when you need to coordinate external tools or recover a partly completed operation across systems.</p><p class="byline">By <a href="/about/">AetherFlow</a></p></div></div><div class="wrap reading"><article>
 <h2>Compare the same lead in two setups</h2>
 <p>A buyer asks for a demo. You have the buyer’s work email, country and free-text message. The important question is where the information needed to assign the lead lives.</p>
-<div class="tablebox"><table><caption>Choose where the decision belongs</caption><thead><tr><th>Requirement</th><th>Start with</th><th>Reason</th></tr></thead><tbody>
-<tr><td>Keep a known account owner or rotate among eligible reps</td><td>HubSpot</td><td>The owner and team are already in the CRM. Check that your subscription supports rotation.</td></tr>
-<tr><td>Read a territory from an external system, then assign the record</td><td>Both</td><td>n8n retrieves and validates the territory. HubSpot owns the assignment.</td></tr>
-<tr><td>Create a project, send an alert and recover from a failed write</td><td>n8n</td><td>Each external step needs its own success check and recovery path.</td></tr>
-<tr><td>Classify an ambiguous message</td><td>Review queue</td><td>Have a person resolve borderline cases before letting an AI classification trigger a write.</td></tr>
+<div class="tablebox"><table><caption>Choose where the decision belongs</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Start with</th><th scope="col">Reason</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Keep a known account owner or rotate among eligible reps</td><td><span class="col-label" aria-hidden="true">Start with</span>HubSpot</td><td><span class="col-label" aria-hidden="true">Reason</span>The owner and team are already in the CRM. Check that your subscription supports rotation.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Read a territory from an external system, then assign the record</td><td><span class="col-label" aria-hidden="true">Start with</span>Both</td><td><span class="col-label" aria-hidden="true">Reason</span>n8n retrieves and validates the territory. HubSpot owns the assignment.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Create a project, send an alert and recover from a failed write</td><td><span class="col-label" aria-hidden="true">Start with</span>n8n</td><td><span class="col-label" aria-hidden="true">Reason</span>Each external step needs its own success check and recovery path.</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Requirement</span>Classify an ambiguous message</td><td><span class="col-label" aria-hidden="true">Start with</span>Review queue</td><td><span class="col-label" aria-hidden="true">Reason</span>Have a person resolve borderline cases before letting an AI classification trigger a write.</td></tr>
 </tbody></table></div>
 <h2>What can break when both run?</h2>
 <p>Suppose n8n reads a new contact and starts a territory lookup. A sales manager assigns that contact while the lookup runs. A delayed update could erase the manager’s choice. Give the owner field one writer. Let n8n send the territory and let HubSpot check for an existing owner just before assignment.</p>
