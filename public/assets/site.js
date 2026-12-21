@@ -27,22 +27,41 @@ if (menu && nav) {
   });
 }
 
-// First-party lead context. No query strings, cookies, free text or cross-site IDs.
+// Keep submitted source tags on a fixed allowlist.
 const lead = document.querySelector('form[name="contact"]');
 if (lead) {
-  const source = document.referrer ? new URL(document.referrer).hostname : '';
-  const internal = source === location.hostname;
-  const first = internal ? '' : source;
-  lead.elements.sourceHost.value = first;
+  const providers = [
+    ['ChatGPT','chatgpt.com','chat.openai.com'], ['Perplexity','perplexity.ai'],
+    ['LinkedIn','linkedin.com','lnkd.in'], ['Claude','claude.ai'],
+    ['Gemini','gemini.google.com'], ['Copilot','copilot.microsoft.com'],
+    ['Google','google.com','google.co.uk','google.de','google.pk','google.com.pk'],
+    ['Bing','bing.com'], ['DuckDuckGo','duckduckgo.com'], ['YouTube','youtube.com','youtu.be']
+  ];
+  const tag = (new URLSearchParams(location.search).get('utm_source') || '').trim().toLowerCase();
+  const campaign = providers.find(([name,...hosts]) => name.toLowerCase() === tag || hosts.includes(tag));
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch { /* No usable referrer. */ }
+  if ([location.hostname, 'aetherflow.tech', 'www.aetherflow.tech'].includes(host)) host = '';
+  const provider = providers.find(([, ...hosts]) => hosts.some(h => host === h || host.endsWith('.' + h)));
+  const label = campaign ? campaign[0] + ' (UTM)' : provider ? provider[0] + ' (referrer)' : host ? 'Other referral' : 'Direct or unknown';
+  const fields = lead.elements;
+  fields.sourceHost.value = host || 'Unavailable';
+  fields.detectedSource.value = label;
   try {
-    if (first || !sessionStorage.getItem('af-page')) {
-      sessionStorage.setItem('af-page', lead.elements.page.value);
-      sessionStorage.setItem('af-source', first);
+    const key = 'af-entry-v2';
+    if (host || campaign || !sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, JSON.stringify([fields.page.value, fields.sourceHost.value, label]));
     }
-    lead.elements.entryPage.value = sessionStorage.getItem('af-page') || lead.elements.page.value;
-    lead.elements.sourceHost.value = sessionStorage.getItem('af-source') || '';
-  } catch { /* Native form submission works with storage disabled. */ }
-  // Netlify handles the POST and success redirect. Never infer delivery from a click.
+    const entry = JSON.parse(sessionStorage.getItem(key));
+    if (Array.isArray(entry) && entry.length === 3 && entry.every(v => typeof v === 'string')) {
+      [fields.entryPage.value, fields.sourceHost.value, fields.detectedSource.value] = entry;
+    }
+  } catch { /* Storage disabled. Keep the current page context. */ }
+  lead.addEventListener('formdata', ({formData}) => {
+    for (const key of ['company','service','referral']) {
+      if (!String(formData.get(key) || '').trim()) formData.delete(key);
+    }
+  });
 }
 
 const demo = document.querySelector('[data-demo]');

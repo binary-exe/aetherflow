@@ -248,7 +248,7 @@ add('privacy','Info','Privacy notice','Privacy notice for project enquiries',
 <p>The form asks for your name, work email and a project description. You can also share your company, service interest and how you heard about us. We use those details to understand the work, respond to your enquiry and discuss a possible project. Please keep credentials, personal client records and sensitive documents out of the form.</p>
 <h2>Hosting and referral information</h2>
 <p>Netlify hosts the site and processes form submissions. Its systems may process technical request information such as IP addresses. See <a href="https://www.netlify.com/privacy/">Netlify’s privacy policy</a> for more information.</p>
-<p>To understand where enquiries come from, this site may keep the first page path and referring hostname in browser session storage. The form includes those values and the current page path when submitted. It does not add a query string or the full referring URL to those fields. The optional source question lets you tell us directly.</p>
+<p>To understand where enquiries come from, this site may keep the entry page path, referring hostname and a source label derived from that hostname or a recognised utm_source tag in browser session storage. The form includes those values and the current page path when submitted. It does not add a query string or the full referring URL to those fields. The optional source question lets you tell us directly.</p>
 <h2>Calculator and examples</h2>
 <p>The calculator and routing example work locally. Their inputs are not sent to AetherFlow. External links open services that have their own privacy practices.</p>
 <h2>Contact</h2>
