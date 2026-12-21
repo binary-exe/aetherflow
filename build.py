@@ -130,7 +130,9 @@ def form(slug):
 <input type="hidden" name="form-name" value="contact">
 <input type="hidden" name="page" value="{url(slug)}">
 <input type="hidden" name="entryPage" value="{url(slug)}">
-<input type="hidden" name="sourceHost" value="">
+<input type="hidden" name="subject" data-remove-prefix value="New Project Enquiry | AetherFlow">
+<input type="hidden" name="sourceHost" value="Unknown">
+<input type="hidden" name="detectedSource" value="Unknown">
 <p hidden><label>Leave this empty <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
 <div class="pair">
 <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
@@ -139,7 +141,7 @@ def form(slug):
 <label>Service <span>(optional)</span><select name="service"><option value="">Help me choose</option>{options}</select></label></div>
 <label>Project brief<textarea name="requirements" rows="4" maxlength="3000" required placeholder="We use HubSpot and need to route enquiries from…"></textarea></label>
 <label>How did you find us? <span>(optional)</span><select name="referral"><option value="">Choose a source</option>
-<option>Search engine</option><option>ChatGPT</option><option>Google AI</option><option>Other AI assistant</option><option>LinkedIn</option><option>Recommendation</option><option>Other</option></select></label>
+<option>Google Search</option><option>Other search engine</option><option>Perplexity</option><option>Claude</option><option>Gemini</option><option>ChatGPT</option><option>Google AI</option><option>Other AI assistant</option><option>LinkedIn</option><option>Recommendation</option><option>Other</option></select></label>
 <p class="fine">Please leave out passwords and client data. Read our <a href="/privacy/">privacy notice</a>.</p>
 <button type="submit" class="btn">Send project brief {ARROW}</button></form></div></section>"""
 
