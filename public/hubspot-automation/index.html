@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HubSpot automation and lead routing services | AetherFlow</title>
+<meta name="description" content="Fix unassigned leads, duplicate CRM records and unreliable handoffs. See AetherFlow’s HubSpot routing example and the tests we use before rollout.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script>
+<link rel="canonical" href="https://aetherflow.tech/hubspot-automation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AetherFlow">
+<meta property="og:url" content="https://aetherflow.tech/hubspot-automation/">
+<meta property="og:title" content="HubSpot automation and lead routing services | AetherFlow">
+<meta property="og:description" content="Fix unassigned leads, duplicate CRM records and unreliable handoffs. See AetherFlow’s HubSpot routing example and the tests we use before rollout.">
+<meta property="og:image" content="https://aetherflow.tech/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AetherFlow — AI automation, agents and CRM integrations">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HubSpot automation and lead routing services | AetherFlow">
+<meta name="twitter:description" content="Fix unassigned leads, duplicate CRM records and unreliable handoffs. See AetherFlow’s HubSpot routing example and the tests we use before rollout.">
+<meta name="twitter:image" content="https://aetherflow.tech/assets/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aetherflow.tech/#organization","name":"AetherFlow","url":"https://aetherflow.tech/","logo":"https://aetherflow.tech/assets/apple-touch-icon.png","sameAs":["https://www.linkedin.com/company/aetherflow-technologies/"],"email":"contact@aetherflow.tech"},{"@type":"WebSite","@id":"https://aetherflow.tech/#website","name":"AetherFlow","url":"https://aetherflow.tech/","publisher":{"@id":"https://aetherflow.tech/#organization"}},{"@type":"WebPage","@id":"https://aetherflow.tech/hubspot-automation/#page","url":"https://aetherflow.tech/hubspot-automation/","name":"HubSpot automation and lead routing services","description":"Fix unassigned leads, duplicate CRM records and unreliable handoffs. See AetherFlow’s HubSpot routing example and the tests we use before rollout.","inLanguage":"en","isPartOf":{"@id":"https://aetherflow.tech/#website"},"publisher":{"@id":"https://aetherflow.tech/#organization"},"breadcrumb":{"@id":"https://aetherflow.tech/hubspot-automation/#breadcrumb"},"mainEntity":{"@id":"https://aetherflow.tech/hubspot-automation/#main"}},{"@type":"BreadcrumbList","@id":"https://aetherflow.tech/hubspot-automation/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aetherflow.tech/"},{"@type":"ListItem","position":2,"name":"HubSpot & CRM integration","item":"https://aetherflow.tech/hubspot-automation/"}]},{"@type":"Service","@id":"https://aetherflow.tech/hubspot-automation/#main","name":"HubSpot automation and CRM integration","description":"Fix unassigned leads, duplicate CRM records and unreliable handoffs. See AetherFlow’s HubSpot routing example and the tests we use before rollout.","url":"https://aetherflow.tech/hubspot-automation/","mainEntityOfPage":{"@id":"https://aetherflow.tech/hubspot-automation/#page"},"provider":{"@id":"https://aetherflow.tech/#organization"},"serviceType":"HubSpot & CRM integration"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a>
+<nav id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Our work</a><a href="/#guides">Resources</a><a href="/about/">About</a></nav>
+<a class="btn dark nav-cta" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+<button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
+</div></header>
+<main id="main">
+<div class="interior"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">HubSpot &amp; CRM integration</span></nav>
+<div class="kicker">Revenue operations</div><h1>HubSpot automation and CRM integration</h1>
+<p class="lead">AetherFlow helps revenue operations teams decide who owns each lead, how systems exchange data and when a person should review a record. We use native HubSpot workflows where they cover the full process.</p><a class="btn" href="#contact">Discuss this project <span aria-hidden="true">↗</span></a></div></div><div class="wrap reading"><article>
+<h2>Why do leads end up with the wrong owner?</h2>
+<p>Two rules may both apply. An existing customer in London might qualify for a new regional sales queue even though an account manager already owns the relationship. If two systems change the owner independently, the last write wins.</p>
+<h2>A sample lead routing policy</h2>
+<p>Write the rules in order. Stop at the first match and record which rule fired. This example assumes account continuity takes priority over geography.</p>
+<ol><li><strong>An owner already exists.</strong> Keep the owner and add a follow-up task if one is needed.</li><li><strong>More than one account matches.</strong> Hold the record for review before changing ownership.</li><li><strong>New sales enquiry with a supported territory.</strong> Assign it to an eligible rep in that territory.</li><li><strong>No match.</strong> Create an exception for the operations team with the missing information.</li></ol>
+<div class="note"><strong>Read the routing code</strong><p>The <a href="https://github.com/binary-exe/revops-autopilot-mvp/blob/d7c60b8e7fbe752623d73e2fccd152c0f6c133d5/apps/worker/src/services/routing-evaluator.ts">RevOps Autopilot evaluator</a> sorts enabled rules by priority, keeps an evaluation log and stops on the first match. The policy above is an example configuration. The evaluator returns an empty action set when no rule matches, so define a fallback explicitly.</p></div>
+<h2>Which fields should sync both ways?</h2>
+<p>Choose one owner per field before wiring up a two-way sync. For example, the CRM can own lifecycle stage while a billing tool owns subscription status. Write back an external ID and define which events should trigger an update to prevent a loop.</p>
+<h2>How do we switch over?</h2>
+<p>Run the proposed rules against a redacted sample. Compare the existing and proposed owner for each record, check exceptions with sales operations and enable writes for one segment first. The handover includes a field map, rule order, exception process and rollback instructions.</p>
+<p>Compare <a href="/hubspot-vs-n8n/">HubSpot workflows and n8n</a> before adding a separate automation platform.</p>
+</article><aside><div class="sticky"><strong>Explore next</strong><a href="/hubspot-vs-n8n/" class="">HubSpot workflows vs n8n</a><a href="/n8n-automation/" class="">n8n workflow automation</a><a href="/ai-agent-development/" class="">AI agent development</a><a href="/white-label-ai-development/" class="">White-label delivery</a><a class="special" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a></div></aside></div>
+<section id="contact" class="contact"><div class="wrap contact-grid">
+<div><div class="kicker">Project enquiries</div>
+<h2>What would you like to automate?</h2>
+<p>Tell us what starts the process, which tools it touches and where it breaks. We’ll reply with the questions we need to scope the work.</p>
+<p>Prefer email?<br><a href="mailto:contact@aetherflow.tech">contact@aetherflow.tech <span aria-hidden="true">↗</span></a></p></div>
+<form method="POST" name="contact" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
+<input type="hidden" name="form-name" value="contact">
+<input type="hidden" name="page" value="/hubspot-automation/">
+<input type="hidden" name="entryPage" value="/hubspot-automation/">
+<input type="hidden" name="sourceHost" value="">
+<p hidden><label>Leave this empty <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
+<div class="pair">
+<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label></div>
+<div class="pair"><label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="150"></label>
+<label>Service <span>(optional)</span><select name="service"><option value="">Help me choose</option><option>AI agent development</option><option>n8n workflow automation</option><option>HubSpot &amp; CRM integration</option><option>AI reporting &amp; analytics</option><option>White-label delivery</option><option>Direct implementation</option></select></label></div>
+<label>Project brief<textarea name="requirements" rows="4" maxlength="3000" required placeholder="We use HubSpot and need to route enquiries from…"></textarea></label>
+<label>How did you find us? <span>(optional)</span><select name="referral"><option value="">Choose a source</option>
+<option>Search engine</option><option>ChatGPT</option><option>Google AI</option><option>Other AI assistant</option><option>LinkedIn</option><option>Recommendation</option><option>Other</option></select></label>
+<p class="fine">Please leave out passwords and client data. Read our <a href="/privacy/">privacy notice</a>.</p>
+<button type="submit" class="btn">Send project brief <span aria-hidden="true">↗</span></button></form></div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid"><div><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a><p>AI automation engineering for agencies and B2B teams.</p><a href="mailto:contact@aetherflow.tech">contact@aetherflow.tech</a></div>
+<div><strong>Services</strong><a href="/ai-agent-development/" class="">AI agent development</a><a href="/n8n-automation/" class="">n8n workflow automation</a><a href="/hubspot-automation/" class="">HubSpot &amp; CRM integration</a><a href="/ai-reporting/" class="">AI reporting &amp; analytics</a><a href="/white-label-ai-development/" class="">White-label delivery</a><a href="/ai-automation-services/" class="">Direct implementation</a></div>
+<div><strong>Resources</strong><a href="/n8n-multi-agent-workflow/" class="">A three-agent n8n workflow</a><a href="/hubspot-vs-n8n/" class="">HubSpot workflows vs n8n</a><a href="/automation-roi-calculator/" class="">Automation ROI calculator</a></div>
+<div><strong>Company</strong><a href="/about/" class="">About AetherFlow</a><a href="/#portfolio">Our work</a><a href="https://www.linkedin.com/company/aetherflow-technologies/">LinkedIn <span aria-hidden="true">↗</span></a><a href="#contact">Contact</a></div></div>
+<div class="foot-end"><span>© 2026 AetherFlow</span><a href="/privacy/" class="">Privacy notice</a></div></div></footer>
+</body>
+</html>

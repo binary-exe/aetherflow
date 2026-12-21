@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automation ROI calculator with review time and costs | AetherFlow</title>
+<meta name="description" content="Estimate time saved, monthly net value and payback for an AI workflow. Include human review, setup and operating costs. No signup or data upload.">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/site.js"></script><script defer src="/assets/calculate.js"></script>
+<link rel="canonical" href="https://aetherflow.tech/automation-roi-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AetherFlow">
+<meta property="og:url" content="https://aetherflow.tech/automation-roi-calculator/">
+<meta property="og:title" content="Automation ROI calculator with review time and costs | AetherFlow">
+<meta property="og:description" content="Estimate time saved, monthly net value and payback for an AI workflow. Include human review, setup and operating costs. No signup or data upload.">
+<meta property="og:image" content="https://aetherflow.tech/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AetherFlow — AI automation, agents and CRM integrations">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Automation ROI calculator with review time and costs | AetherFlow">
+<meta name="twitter:description" content="Estimate time saved, monthly net value and payback for an AI workflow. Include human review, setup and operating costs. No signup or data upload.">
+<meta name="twitter:image" content="https://aetherflow.tech/assets/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aetherflow.tech/#organization","name":"AetherFlow","url":"https://aetherflow.tech/","logo":"https://aetherflow.tech/assets/apple-touch-icon.png","sameAs":["https://www.linkedin.com/company/aetherflow-technologies/"],"email":"contact@aetherflow.tech"},{"@type":"WebSite","@id":"https://aetherflow.tech/#website","name":"AetherFlow","url":"https://aetherflow.tech/","publisher":{"@id":"https://aetherflow.tech/#organization"}},{"@type":"WebPage","@id":"https://aetherflow.tech/automation-roi-calculator/#page","url":"https://aetherflow.tech/automation-roi-calculator/","name":"Automation ROI calculator with review time and costs","description":"Estimate time saved, monthly net value and payback for an AI workflow. Include human review, setup and operating costs. No signup or data upload.","inLanguage":"en","isPartOf":{"@id":"https://aetherflow.tech/#website"},"publisher":{"@id":"https://aetherflow.tech/#organization"},"breadcrumb":{"@id":"https://aetherflow.tech/automation-roi-calculator/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://aetherflow.tech/automation-roi-calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aetherflow.tech/"},{"@type":"ListItem","position":2,"name":"Automation ROI calculator","item":"https://aetherflow.tech/automation-roi-calculator/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top"><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a>
+<nav id="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#portfolio">Our work</a><a href="/#guides">Resources</a><a href="/about/">About</a></nav>
+<a class="btn dark nav-cta" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+<button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu" hidden><span></span><span></span></button>
+</div></header>
+<main id="main">
+<div class="interior"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Automation ROI calculator</span></nav>
+<div class="kicker">Free planning tool</div><h1>Automation ROI calculator</h1>
+<p class="lead">Estimate the value of time an automation could free up. Include the minutes people will still spend checking results and fixing exceptions. The calculator runs in this browser.</p></div></div><div class="wrap reading"><article>
+<div id="estimate">
+<h2>Test your own numbers</h2>
+<p>All costs are in US dollars. The starting values are an example, unrelated to AetherFlow’s pricing.</p>
+<noscript><p>Enable JavaScript to edit the example. You can also use the formulas below.</p></noscript>
+<div class="pair">
+<label>Tasks per month<input name="count" type="number" required min="0" max="10000000" step="1" value="400" disabled></label>
+<label>Hourly cost ($)<input name="rate" type="number" required min="0" max="100000" step="any" value="30" disabled></label>
+<label>Minutes per task today<input name="before" type="number" required min="0" max="100000" step="any" value="8" disabled></label>
+<label>Minutes left per task<input name="after" type="number" required min="0" max="100000" step="any" value="2" disabled></label>
+<label>Monthly running cost ($)<input name="monthly" type="number" required min="0" max="100000000" step="any" value="200" disabled></label>
+<label>One-time setup cost ($)<input name="upfront" type="number" required min="0" max="100000000" step="any" value="3000" disabled></label>
+</div>
+<dl class="results" aria-live="polite" aria-atomic="true">
+<div><dt>Time freed each month</dt><dd data-value="hours">40 h</dd></div>
+<div><dt>Net monthly value</dt><dd data-value="net">$1,000.00</dd></div>
+<div><dt>Estimated payback</dt><dd data-value="payback">3.0 months</dd></div>
+<div><dt>First-year net value</dt><dd data-value="year">$9,000.00</dd></div>
+</dl>
+<button type="button" class="reset" hidden>Reset example</button>
+</div>
+<h2>How is payback calculated?</h2>
+<p>Multiply monthly volume by the minutes saved per task and divide by 60. Multiply those hours by the hourly cost and subtract monthly operating expenses. Divide setup cost by positive monthly net value to estimate payback in months. If net value is zero or negative, there is no payback under these assumptions.</p>
+<p>In the starting example, 400 tasks × 6 minutes saves 40 hours. Valuing each hour at $30 gives $1,200 a month. After $200 in running costs, the $3,000 setup needs three months to pay back. First-year net value is 12 × $1,000 less $3,000, or $9,000.</p>
+<h2>How much difference does review make?</h2>
+<p>Change the remaining time to five minutes. You now free 20 hours, worth $600 per month. After costs, the monthly value drops to $400 and the estimated payback stretches to 7.5 months. This is why measuring real review time matters.</p>
+<h2>What should you include?</h2>
+<p>Count model calls, hosting, new licenses and support. Average the time spent on exceptions over all tasks. If one in ten tasks needs a ten-minute correction, add one minute per task. Include testing and training in the initial cost.</p>
+<p>This simple estimate assumes constant volume and full use of the freed time. It excludes ramp-up and changes in revenue. Staff hours only turn into cash savings when spending actually falls.</p>
+</article><aside><div class="sticky"><strong>Explore next</strong><a href="/ai-automation-services/" class="">Direct implementation</a><a href="/white-label-ai-development/" class="">White-label delivery</a><a href="/hubspot-vs-n8n/" class="">HubSpot workflows vs n8n</a><a class="special" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a></div></aside></div>
+<section id="contact" class="contact"><div class="wrap contact-grid">
+<div><div class="kicker">Project enquiries</div>
+<h2>What would you like to automate?</h2>
+<p>Tell us what starts the process, which tools it touches and where it breaks. We’ll reply with the questions we need to scope the work.</p>
+<p>Prefer email?<br><a href="mailto:contact@aetherflow.tech">contact@aetherflow.tech <span aria-hidden="true">↗</span></a></p></div>
+<form method="POST" name="contact" data-netlify="true" netlify-honeypot="bot-field" action="/thanks/">
+<input type="hidden" name="form-name" value="contact">
+<input type="hidden" name="page" value="/automation-roi-calculator/">
+<input type="hidden" name="entryPage" value="/automation-roi-calculator/">
+<input type="hidden" name="sourceHost" value="">
+<p hidden><label>Leave this empty <input name="bot-field" autocomplete="off" tabindex="-1"></label></p>
+<div class="pair">
+<label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label></div>
+<div class="pair"><label>Company <span>(optional)</span><input name="company" autocomplete="organization" maxlength="150"></label>
+<label>Service <span>(optional)</span><select name="service"><option value="">Help me choose</option><option>AI agent development</option><option>n8n workflow automation</option><option>HubSpot &amp; CRM integration</option><option>AI reporting &amp; analytics</option><option>White-label delivery</option><option>Direct implementation</option></select></label></div>
+<label>Project brief<textarea name="requirements" rows="4" maxlength="3000" required placeholder="We use HubSpot and need to route enquiries from…"></textarea></label>
+<label>How did you find us? <span>(optional)</span><select name="referral"><option value="">Choose a source</option>
+<option>Search engine</option><option>ChatGPT</option><option>Google AI</option><option>Other AI assistant</option><option>LinkedIn</option><option>Recommendation</option><option>Other</option></select></label>
+<p class="fine">Please leave out passwords and client data. Read our <a href="/privacy/">privacy notice</a>.</p>
+<button type="submit" class="btn">Send project brief <span aria-hidden="true">↗</span></button></form></div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid"><div><a class="brand" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">AetherFlow</a><p>AI automation engineering for agencies and B2B teams.</p><a href="mailto:contact@aetherflow.tech">contact@aetherflow.tech</a></div>
+<div><strong>Services</strong><a href="/ai-agent-development/" class="">AI agent development</a><a href="/n8n-automation/" class="">n8n workflow automation</a><a href="/hubspot-automation/" class="">HubSpot &amp; CRM integration</a><a href="/ai-reporting/" class="">AI reporting &amp; analytics</a><a href="/white-label-ai-development/" class="">White-label delivery</a><a href="/ai-automation-services/" class="">Direct implementation</a></div>
+<div><strong>Resources</strong><a href="/n8n-multi-agent-workflow/" class="">A three-agent n8n workflow</a><a href="/hubspot-vs-n8n/" class="">HubSpot workflows vs n8n</a><a href="/automation-roi-calculator/" class="">Automation ROI calculator</a></div>
+<div><strong>Company</strong><a href="/about/" class="">About AetherFlow</a><a href="/#portfolio">Our work</a><a href="https://www.linkedin.com/company/aetherflow-technologies/">LinkedIn <span aria-hidden="true">↗</span></a><a href="#contact">Contact</a></div></div>
+<div class="foot-end"><span>© 2026 AetherFlow</span><a href="/privacy/" class="">Privacy notice</a></div></div></footer>
+</body>
+</html>
