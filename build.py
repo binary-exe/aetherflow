@@ -1,5 +1,6 @@
 """Build the Netlify publish directory with Python 3.10+ and no packages."""
 import json
+import hashlib
 from pathlib import Path
 from html import escape as esc
 from pages import pages
@@ -56,6 +57,11 @@ def graph(slug, p):
         node['about']={'@id':ORG}
     return json.dumps({'@context':'https://schema.org','@graph':nodes}, ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
 
+def asset(path):
+    """Keep a cached stylesheet or script from breaking a later HTML release."""
+    digest=hashlib.sha256((OUT/path).read_bytes()).hexdigest()[:12]
+    return f'/{path}?v={digest}'
+
 def head(slug, p):
     title = esc(p['title']) + ' | AetherFlow'
     desc = esc(p['description'])
@@ -78,7 +84,7 @@ def head(slug, p):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/assets/share.png">
 <script type="application/ld+json">{graph(slug,p)}</script>"""
-    calc = '<script defer src="/assets/calculate.js"></script>' if slug=='automation-roi-calculator' else ''
+    calc = f'<script defer src="{asset("assets/calculate.js")}"></script>' if slug=='automation-roi-calculator' else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -92,8 +98,8 @@ def head(slug, p):
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script defer src="/assets/site.js"></script>{calc}{metadata}
+<link rel="stylesheet" href="{asset('assets/site.css')}">
+<script defer src="{asset('assets/site.js')}"></script>{calc}{metadata}
 </head>"""
 
 def common(slug, p):

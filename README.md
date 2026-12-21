@@ -19,6 +19,7 @@ Open http://127.0.0.1:8000/ to review. The local static server does not process 
 - Edit home.html for the homepage content, pages.py for page metadata and other pages, and build.py for the shared layout, navigation, schema and enquiry form.
 - Edit CSS, JS and images in public/assets directly. The Inter Latin subset is self-hosted under the SIL Open Font License. See [the license](public/assets/inter-license.txt) and [Inter](https://github.com/rsms/inter).
 - Run the build and checks, then commit both source and generated HTML and XML. Remove old generated folders if retiring a route and configure redirects to appropriate replacements. The verifier rejects stale pages and broken links.
+- The build adds content-based query strings to stylesheets and scripts. Regenerate HTML whenever changing CSS or JavaScript.
 - Canonical URLs use HTTPS, the apex domain and trailing slashes. Preserve the four original home fragments. Only the publish directory should be served.
 
 ## Release checks

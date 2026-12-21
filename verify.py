@@ -6,7 +6,7 @@ import xml.etree.ElementTree as XML
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
-from build import BASE, OUT, pages, url
+from build import BASE, OUT, pages, url, asset
 
 class Parsed(HTMLParser):
     def __init__(self, text):
@@ -111,6 +111,8 @@ def check():
                 continue
             links+=1
             path=target.path
+            if path.endswith(('.css','.js')):
+                assert ref==asset(path[1:]),(route,ref)
             if path in docs:
                 routes[route].add(path)
                 assert not target.fragment or target.fragment in docs[path].ids,(route,ref)
