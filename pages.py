@@ -109,6 +109,7 @@ add('white-label-ai-development', 'Service', 'White-label delivery',
 <h2>Who owns the implementation?</h2>
 <p>Production runs in accounts your agency or client controls. We document the configuration, test records, known limits and recovery steps. At handover, you can remove our access or agree on ongoing maintenance.</p>
 <h2>How much does a build cost?</h2>
+<p>Use our <a href="/ai-automation-cost/">implementation cost breakdown</a> to separate setup, support and review time before quoting your client.</p>
 <p>We quote against the agreed scope. The largest variables are the number of systems, missing API access, data cleanup and how much review an action needs. Request a separate estimate for recurring hosting, model usage and support so you can price the client contract accurately.</p>
 <p>Building for your own team? See <a href="/ai-automation-services/">direct implementation services</a>.</p>
 """, ['hubspot-automation','ai-agent-development','n8n-automation','automation-roi-calculator'])
@@ -121,6 +122,7 @@ add('ai-automation-services', 'Service', 'Direct implementation',
     """
 <h2>Where should we start?</h2>
 <p>Pick a process that happens frequently, has a clear owner and produces an outcome you can check. A slow handoff between a shared inbox and a CRM is easier to evaluate than a broad request to “add AI to sales”.</p>
+<p>Compare the <a href="/ai-automation-cost/">first-year cost of automation</a> with the time your team spends on the same tasks today.</p>
 <div class="tablebox"><table><caption>Choose a first workflow</caption><thead><tr><th scope="col">Current problem</th><th scope="col">First build</th><th scope="col">Measure</th></tr></thead><tbody>
 <tr><td><span class="col-label" aria-hidden="true">Current problem</span>Demo requests sit unassigned</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/hubspot-automation/">CRM routing</a> with a fallback queue</td><td><span class="col-label" aria-hidden="true">Measure</span>Time to first owner</td></tr>
 <tr><td><span class="col-label" aria-hidden="true">Current problem</span>Staff re-read long email threads</td><td><span class="col-label" aria-hidden="true">First build</span><a href="/ai-agent-development/">A triage agent</a> that drafts a summary and action</td><td><span class="col-label" aria-hidden="true">Measure</span>Review minutes and missed escalations</td></tr>
@@ -160,6 +162,41 @@ add('n8n-multi-agent-workflow', 'Article', 'A three-agent n8n workflow',
 <p>Use a test inbox and synthetic records when adapting the design. Leave delivery disabled until the scope, recipients and stop conditions have been reviewed.</p>
 """, ['ai-agent-development','n8n-automation','white-label-ai-development','hubspot-vs-n8n'])
 
+add('ai-automation-cost', 'Article', 'AI automation costs',
+    'AI automation implementation costs and payback',
+    'Budget an AI automation project with a worked $5,400 first-year example. Compare setup, support and review costs, then calculate your break-even volume.',
+    'Budget guide', 'How much does AI automation cost?',
+    'A workflow that costs $3,000 to build and $200 a month to run costs $5,400 in its first year before staff time. Here is how to decide whether an agency should buy it.',
+    """
+<p>These are illustrative US dollar budgets for a lead routing workflow. AetherFlow quotes each project after reviewing the scope. The figures below are planning assumptions, not market averages or client results.</p>
+<h2>What does the $3,000 build include?</h2>
+<p>Imagine an agency processing 400 enquiries a month. A coordinator reads each brief, checks HubSpot for an existing owner and creates a follow-up task. The agency wants to cut handling time from eight minutes to two while keeping a person responsible for ambiguous requests.</p>
+<div class="tablebox"><table><caption>One-time implementation budget</caption><thead><tr><th scope="col">Work</th><th scope="col">Example allocation</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Work</span>Map ownership rules and label sample enquiries</td><td><span class="col-label" aria-hidden="true">Example allocation</span>$450</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Work</span>Connect the form to HubSpot and prevent duplicate tasks</td><td><span class="col-label" aria-hidden="true">Example allocation</span>$1,200</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Work</span>Classify free text and route uncertain cases to a reviewer</td><td><span class="col-label" aria-hidden="true">Example allocation</span>$600</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Work</span>Test failures, set up alerts and train the owner</td><td><span class="col-label" aria-hidden="true">Example allocation</span>$750</td></tr>
+</tbody></table></div>
+<p>This assumes one form, one CRM and working API access. Historical data cleanup, a second client account and automatic outbound replies would each change the scope.</p>
+<h2>What will it cost each month?</h2>
+<p>Allow $50 for workflow hosting, $30 for model calls and $120 for monitoring and maintenance in this example. Check actual usage limits and any CRM upgrade before signing. Ask who handles a failed sync on a Friday afternoon and whether recovery is included.</p>
+<p>At $30 an hour, two minutes of review on 400 briefs costs another $400 in staff time each month. That brings first-year cost to <strong>$10,200 including review</strong>. Handling the same volume manually costs $19,200 in staff time. The difference is $9,000 in potential capacity over the year. Cash savings depend on whether that time replaces paid work or creates billable capacity.</p>
+<h2>How many leads justify the investment?</h2>
+<p>Six minutes saved at $30 an hour is $3 per lead. To recover setup within a year, cover $250 of setup and $200 of operating costs each month. Divide $450 by $3 and the threshold is <strong>150 leads a month</strong>, assuming running costs stay flat.</p>
+<ul>
+<li><strong>100 leads a month.</strong> The workflow frees $300 of time each month. After running costs, the $100 left takes 30 months to cover setup.</li>
+<li><strong>400 leads a month.</strong> The monthly value after running costs is $1,000. Setup pays back in three months.</li>
+<li><strong>400 leads with five minutes of review each.</strong> The monthly value falls to $400. Payback stretches to 7.5 months.</li>
+</ul>
+<div class="note"><strong>Test your own numbers</strong><p>Open the <a href="/automation-roi-calculator/#estimate">automation ROI calculator</a> with the 400-lead example. Replace the task count with last month's volume. Include time spent correcting errors in the remaining minutes per task.</p></div>
+<h2>When can you skip the AI component?</h2>
+<p>If the form already captures territory and service type, try <a href="/hubspot-automation/">HubSpot routing rules</a> first. Use <a href="/n8n-automation/">n8n</a> if ownership depends on another system. Consider an <a href="/ai-agent-development/">AI agent</a> when someone still has to interpret open-ended briefs. Test it against the same enquiries a coordinator reviewed and count incorrect assignments.</p>
+<h2>What should you ask for in a quote?</h2>
+<p>Ask each supplier to price the same acceptance test. Submit a lead twice, change its account owner, then simulate a CRM outage. The workflow should create one task, honour the current owner and recover without losing the enquiry. Request separate figures for setup, ongoing support and extra volume.</p>
+<p>For <a href="/white-label-ai-development/">agency delivery</a>, separate shared development from per-client configuration. For an <a href="/ai-automation-services/">internal build</a>, name the person who will review failures after handover.</p>
+<p><a href="#contact">Request a scoped estimate</a> with your monthly volume, current handling time and systems involved. Describe one exception without including client details.</p>
+""", ['automation-roi-calculator','hubspot-vs-n8n','n8n-multi-agent-workflow','ai-automation-services'])
+
 add('hubspot-vs-n8n', 'Article', 'HubSpot workflows vs n8n',
     'HubSpot workflows vs n8n for lead routing',
     'Choose between native HubSpot workflows, n8n or a combined design. Compare routing rules, external lookups and error recovery with a worked lead example.',
@@ -190,6 +227,7 @@ add('automation-roi-calculator', 'Tool', 'Automation ROI calculator',
     'Free planning tool', 'Automation ROI calculator',
     'Estimate the value of time an automation could free up. Include the minutes people will still spend checking results and fixing exceptions. The calculator runs in this browser.',
     """
+<p>Need a budget first? See <a href="/ai-automation-cost/">how to estimate AI automation costs</a> for a lead routing project.</p>
 <div id="estimate">
 <h2>Test your own numbers</h2>
 <p>All costs are in US dollars. The starting values are an example, unrelated to AetherFlow’s pricing.</p>
