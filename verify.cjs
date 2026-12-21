@@ -32,3 +32,32 @@ assert.equal(visit('https://fakechatgpt.com/'),'Other referral');
 assert.equal(visit('', '?utm_source=chatgpt.com'),'ChatGPT (UTM)');
 assert.equal(visit('https://lnkd.in/', '', null),'LinkedIn (referrer)');
 console.log('PASS: 7 attribution scenarios and optional fields');
+
+// Offline checks for the two committed manual n8n templates.
+const vm = require('node:vm');
+const observed=['template,case,expected,observed,pass'];
+for (const [slug,count] of [['crm-routing',10],['ai-reply-routing',12]]) {
+  const flow = require('./public/templates/'+slug+'.json');
+  assert.equal(flow.active,false);
+  assert.equal(flow.nodes.length,5);
+  assert.equal(flow.nodes[0].type,'n8n-nodes-base.manualTrigger');
+  assert.equal(flow.nodes[4].type,'n8n-nodes-base.stickyNote');
+  assert.equal(Object.keys(flow.connections).length,3);
+  const run = (node,rows) => vm.runInNewContext('(function(){'+node.parameters.jsCode+'})()',{$input:{all:()=>rows}},{timeout:1000});
+  let rows=[];
+  for (let i=1;i<=3;i++) {
+    const node=flow.nodes[i];
+    assert.equal(node.type,'n8n-nodes-base.code');
+    assert.deepEqual(flow.connections[flow.nodes[i-1].name].main,[[{node:node.name,type:'main',index:0}]]);
+    rows=run(node,rows);
+    assert.equal(rows.length,count);
+  }
+  assert.ok(rows.every(r=>r.json.pass));
+  for (const {json:r} of rows) observed.push([slug,r.id,r.expected,r.decision,r.pass].join(','));
+  const changed=run(flow.nodes[1],[]);
+  changed[0].json.expected='wrong';
+  assert.throws(()=>run(flow.nodes[3],run(flow.nodes[2],changed)),/Unexpected outcome/);
+  console.log('PASS:',slug,count,'fixtures and deliberate mismatch');
+}
+
+assert.equal(require('node:fs').readFileSync('public/templates/routing-results.csv','utf8').trim().replaceAll('\r',''), observed.join('\n'));

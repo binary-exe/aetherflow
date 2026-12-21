@@ -1,0 +1,110 @@
+{
+  "name": "Test CRM lead routing before assigning owners",
+  "nodes": [
+    {
+      "id": "126739e2-e4cc-4192-b9c6-7df33437a780",
+      "parameters": {},
+      "name": "Run examples",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "8616cfc1-4b6e-4ce4-9b19-150574c70c33",
+      "parameters": {
+        "jsCode": "const cases = [\n  {\n    \"id\": \"UK enquiry\",\n    \"matches\": 1,\n    \"owner\": null,\n    \"country\": \"GB\",\n    \"expected\": \"UK queue\"\n  },\n  {\n    \"id\": \"Keep current owner\",\n    \"matches\": 1,\n    \"owner\": \"O1\",\n    \"country\": \"GB\",\n    \"expected\": \"keep O1\"\n  },\n  {\n    \"id\": \"Conflicting matches\",\n    \"matches\": 2,\n    \"owner\": \"O1\",\n    \"country\": \"GB\",\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"No territory\",\n    \"matches\": 0,\n    \"owner\": null,\n    \"country\": \"\",\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"German enquiry\",\n    \"matches\": 0,\n    \"owner\": null,\n    \"country\": \"DE\",\n    \"expected\": \"DACH queue\"\n  },\n  {\n    \"id\": \"Unused territory\",\n    \"matches\": 0,\n    \"owner\": null,\n    \"country\": \"US\",\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Missing lookup result\",\n    \"matches\": null,\n    \"owner\": null,\n    \"country\": \"GB\",\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Owner without account\",\n    \"matches\": 0,\n    \"owner\": \"O2\",\n    \"country\": \"DE\",\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Normalise input\",\n    \"matches\": 1,\n    \"owner\": null,\n    \"country\": \" ch \",\n    \"expected\": \"DACH queue\"\n  },\n  {\n    \"id\": \"Owner without territory\",\n    \"matches\": 1,\n    \"owner\": \"O3\",\n    \"country\": null,\n    \"expected\": \"keep O3\"\n  }\n];\nreturn cases.map(json => ({json}));"
+      },
+      "name": "Synthetic cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ]
+    },
+    {
+      "id": "4ea25cbb-0e56-46d2-ae3e-1aada3d15b4d",
+      "parameters": {
+        "jsCode": "function decide({matches,owner,country}) {\n  if (matches !== 0 && matches !== 1) return 'review';\n  if (owner !== null) {\n    if (matches !== 1 || typeof owner !== 'string' || !owner.trim()) return 'review';\n    return 'keep ' + owner.trim();\n  }\n  const region = typeof country === 'string' ? country.trim().toUpperCase() : '';\n  if (region === 'GB') return 'UK queue';\n  if (['DE','AT','CH'].includes(region)) return 'DACH queue';\n  return 'review';\n}\n\nreturn $input.all().map(({json}, i) => ({\n  json: {...json, decision: decide(json)}, pairedItem: {item:i}\n}));"
+      },
+      "name": "Evaluate policy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        100
+      ]
+    },
+    {
+      "id": "b07594f2-734e-46da-b84f-3b03fbf17063",
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (!items.length) throw new Error('No examples supplied');\nconst failures = items.filter(({json:r}) => !r.expected || r.expected !== r.decision);\nif (failures.length) throw new Error('Unexpected outcome for ' + failures.map(i => i.json.id).join(', '));\nreturn items.map(({json:r}, i) => ({json:{id:r.id,expected:r.expected,decision:r.decision,pass:true}, pairedItem:{item:i}}));"
+      },
+      "name": "Check outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        100
+      ]
+    },
+    {
+      "id": "075a2c8c-f2ba-4788-8484-a64a1137ad68",
+      "name": "Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -50,
+        -165
+      ],
+      "parameters": {
+        "width": 940,
+        "height": 210,
+        "content": "## Test CRM lead routing before assigning owners\nCheck account matches before trusting the owner. GB, DE, AT and CH are example territories.\n\nRun manually. Inspect Check outcomes for one row per case. Change expected in Synthetic cases to test a failure. Edit Evaluate policy to adapt the rules. Keep fixtures synthetic. No credentials, network calls or writes."
+      }
+    }
+  ],
+  "connections": {
+    "Run examples": {
+      "main": [
+        [
+          {
+            "node": "Synthetic cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic cases": {
+      "main": [
+        [
+          {
+            "node": "Evaluate policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate policy": {
+      "main": [
+        [
+          {
+            "node": "Check outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

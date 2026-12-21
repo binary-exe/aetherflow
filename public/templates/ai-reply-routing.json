@@ -1,0 +1,110 @@
+{
+  "name": "Test AI reply decisions against opt-outs",
+  "nodes": [
+    {
+      "id": "3bbb3936-6b71-4f20-8f46-dc63505a5df0",
+      "parameters": {},
+      "name": "Run examples",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "f425c4d3-779f-4aa8-bf65-c2c46672031f",
+      "parameters": {
+        "jsCode": "const cases = [\n  {\n    \"id\": \"Explicit removal\",\n    \"suppressed\": false,\n    \"optOut\": true,\n    \"intent\": \"ooo\",\n    \"recommended_action\": \"reschedule_ooo_14d\",\n    \"confidence\": 0.99,\n    \"needs_human_review\": false,\n    \"expected\": \"suppress\"\n  },\n  {\n    \"id\": \"Prior suppression\",\n    \"suppressed\": true,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": 0.95,\n    \"needs_human_review\": false,\n    \"expected\": \"suppress\"\n  },\n  {\n    \"id\": \"Contradictory action\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"unsubscribe\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": 0.95,\n    \"needs_human_review\": false,\n    \"expected\": \"suppress\"\n  },\n  {\n    \"id\": \"Removal action\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"neutral\",\n    \"recommended_action\": \"mark_unsubscribed\",\n    \"confidence\": 0.85,\n    \"needs_human_review\": false,\n    \"expected\": \"suppress\"\n  },\n  {\n    \"id\": \"Unknown permission state\",\n    \"suppressed\": null,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": 0.95,\n    \"needs_human_review\": false,\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Low confidence\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"ooo\",\n    \"recommended_action\": \"reschedule_ooo_14d\",\n    \"confidence\": 0.45,\n    \"needs_human_review\": false,\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Review flag\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": 0.97,\n    \"needs_human_review\": true,\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Return date\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"ooo\",\n    \"recommended_action\": \"reschedule_ooo_14d\",\n    \"confidence\": 0.88,\n    \"needs_human_review\": false,\n    \"expected\": \"hold\"\n  },\n  {\n    \"id\": \"Draft only\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": 0.9,\n    \"needs_human_review\": false,\n    \"expected\": \"draft\"\n  },\n  {\n    \"id\": \"Intent mismatch\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"reschedule_ooo_14d\",\n    \"confidence\": 0.93,\n    \"needs_human_review\": false,\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Missing confidence\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"positive\",\n    \"recommended_action\": \"draft_reply\",\n    \"confidence\": null,\n    \"needs_human_review\": false,\n    \"expected\": \"review\"\n  },\n  {\n    \"id\": \"Not interested\",\n    \"suppressed\": false,\n    \"optOut\": false,\n    \"intent\": \"negative\",\n    \"recommended_action\": \"mark_not_interested\",\n    \"confidence\": 0.92,\n    \"needs_human_review\": false,\n    \"expected\": \"close\"\n  }\n];\nreturn cases.map(json => ({json}));"
+      },
+      "name": "Synthetic cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ]
+    },
+    {
+      "id": "7a76d76a-6701-4358-a46b-61a68c575636",
+      "parameters": {
+        "jsCode": "function decide({suppressed,optOut,intent,recommended_action:action,confidence,needs_human_review}) {\n  if (suppressed === true || optOut === true || intent === 'unsubscribe' ||\n      action === 'mark_unsubscribed') return 'suppress';\n  if (suppressed !== false || optOut !== false || needs_human_review !== false ||\n      !Number.isFinite(confidence) || confidence < 0.7 || confidence > 1) return 'review';\n  if (intent === 'ooo' && action === 'reschedule_ooo_14d') return 'hold';\n  if (intent === 'positive' && action === 'draft_reply') return 'draft';\n  if (intent === 'negative' && action === 'mark_not_interested') return 'close';\n  return 'review';\n}\n\nreturn $input.all().map(({json}, i) => ({\n  json: {...json, decision: decide(json)}, pairedItem: {item:i}\n}));"
+      },
+      "name": "Evaluate policy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        100
+      ]
+    },
+    {
+      "id": "0f287f6e-eb67-429f-8a38-3fee29c195c0",
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (!items.length) throw new Error('No examples supplied');\nconst failures = items.filter(({json:r}) => !r.expected || r.expected !== r.decision);\nif (failures.length) throw new Error('Unexpected outcome for ' + failures.map(i => i.json.id).join(', '));\nreturn items.map(({json:r}, i) => ({json:{id:r.id,expected:r.expected,decision:r.decision,pass:true}, pairedItem:{item:i}}));"
+      },
+      "name": "Check outcomes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        100
+      ]
+    },
+    {
+      "id": "19f32f23-95c1-4f2b-8b50-ba5226590564",
+      "name": "Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -50,
+        -165
+      ],
+      "parameters": {
+        "width": 940,
+        "height": 210,
+        "content": "## Test AI reply decisions against opt-outs\nThe optOut flag is supplied independently. This tests routing after classification. It never reads a mailbox or sends a reply.\n\nRun manually. Inspect Check outcomes for one row per case. Change expected in Synthetic cases to test a failure. Edit Evaluate policy to adapt the rules. Keep fixtures synthetic. No credentials, network calls or writes."
+      }
+    }
+  ],
+  "connections": {
+    "Run examples": {
+      "main": [
+        [
+          {
+            "node": "Synthetic cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic cases": {
+      "main": [
+        [
+          {
+            "node": "Evaluate policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate policy": {
+      "main": [
+        [
+          {
+            "node": "Check outcomes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
