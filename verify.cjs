@@ -39,7 +39,15 @@ const observed=['template,case,expected,observed,pass'];
 for (const [slug,count] of [['crm-routing',10],['ai-reply-routing',12]]) {
   const flow = require('./public/templates/'+slug+'.json');
   assert.equal(flow.active,false);
-  assert.equal(flow.nodes.length,5);
+  assert.equal(flow.nodes.length,7);
+  const notes=flow.nodes.slice(4);
+  assert.ok(notes.every(n=>n.type==='n8n-nodes-base.stickyNote'));
+  assert.deepEqual(notes.map(n=>n.parameters.color),[1,7,7]);
+  const overview=notes[0].parameters.content;
+  const words=overview.trim().split(/\s+/).length;
+  assert.ok(words >= 100 && words <= 300);
+  assert.ok(overview.includes('### How it works') && overview.includes('### Setup'));
+  assert.ok(notes.slice(1).every(n=>n.parameters.content.trim().split(/\s+/).length<50));
   assert.equal(flow.nodes[0].type,'n8n-nodes-base.manualTrigger');
   assert.equal(flow.nodes[4].type,'n8n-nodes-base.stickyNote');
   assert.equal(Object.keys(flow.connections).length,3);

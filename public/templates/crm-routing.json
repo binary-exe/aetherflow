@@ -57,13 +57,46 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -50,
-        -165
+        -650,
+        -115
       ],
       "parameters": {
-        "width": 940,
-        "height": 210,
-        "content": "## Test CRM lead routing before assigning owners\nCheck account matches before trusting the owner. GB, DE, AT and CH are example territories.\n\nRun manually. Inspect Check outcomes for one row per case. Change expected in Synthetic cases to test a failure. Edit Evaluate policy to adapt the rules. Keep fixtures synthetic. No credentials, network calls or writes."
+        "width": 510,
+        "height": 630,
+        "color": 1,
+        "content": "### How it works\nSales operations teams can check who would receive a lead when account matches, ownership and territory disagree. A manual run loads ten fictional records. It checks for ambiguous matches before using the account owner, then considers geography. The last node compares each decision with an expected label and stops on a mismatch.\n\n### Setup\nImport this file as a new workflow. No accounts, keys or external resources are needed. Run manually, then open Check outcomes. For the first record you should see UK queue. Five cases should go to review.\n\n### Customization\nChange one expected value in Synthetic cases to wrong and run again to see the failed check. Undo the edit before continuing. Change the example country codes and queues in Evaluate policy to reflect your regions. Use null for a missing lookup and zero for a successful lookup with no account. A real deployment also needs a check that the selected owner is active."
+      }
+    },
+    {
+      "id": "876c92fc-cf27-470a-8f00-e74e7e41184d",
+      "name": "Set up the examples",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -65,
+        -90
+      ],
+      "parameters": {
+        "width": 490,
+        "height": 390,
+        "color": 7,
+        "content": "## Set up the examples\nUse fictional inputs and decide what should happen before editing the policy."
+      }
+    },
+    {
+      "id": "759bdd0a-8632-4861-be36-a049071b3969",
+      "name": "Verify the decisions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        455,
+        -90
+      ],
+      "parameters": {
+        "width": 490,
+        "height": 390,
+        "color": 7,
+        "content": "## Verify the decisions\nCompare each result with its expected label. Open the failing case before changing a rule."
       }
     }
   ],
