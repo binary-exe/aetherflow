@@ -1,0 +1,23 @@
+template,case,expected,observed,pass
+crm-routing,UK enquiry,UK queue,UK queue,true
+crm-routing,Keep current owner,keep O1,keep O1,true
+crm-routing,Conflicting matches,review,review,true
+crm-routing,No territory,review,review,true
+crm-routing,German enquiry,DACH queue,DACH queue,true
+crm-routing,Unused territory,review,review,true
+crm-routing,Missing lookup result,review,review,true
+crm-routing,Owner without account,review,review,true
+crm-routing,Normalise input,DACH queue,DACH queue,true
+crm-routing,Owner without territory,keep O3,keep O3,true
+ai-reply-routing,Explicit removal,suppress,suppress,true
+ai-reply-routing,Prior suppression,suppress,suppress,true
+ai-reply-routing,Contradictory action,suppress,suppress,true
+ai-reply-routing,Removal action,suppress,suppress,true
+ai-reply-routing,Unknown permission state,review,review,true
+ai-reply-routing,Low confidence,review,review,true
+ai-reply-routing,Review flag,review,review,true
+ai-reply-routing,Return date,hold,hold,true
+ai-reply-routing,Draft only,draft,draft,true
+ai-reply-routing,Intent mismatch,review,review,true
+ai-reply-routing,Missing confidence,review,review,true
+ai-reply-routing,Not interested,close,close,true

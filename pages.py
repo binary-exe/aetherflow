@@ -26,6 +26,7 @@ add('ai-agent-development', 'Service', 'AI agent development',
 <li><strong>Get approval.</strong> An authorised person checks the draft. Log the outcome against the original request so that a retry cannot send a second quote.</li></ol>
 <h2>What comes with the build?</h2>
 <p>We define the allowed tools and data fields, agree on example inputs and expected outcomes, then deliver the connected workflow, test results and a handover guide. For a knowledge assistant, we also test whether it can show which document supports its answer.</p>
+<p><a href="/n8n-lead-routing-template/#replies">Test 12 model outputs</a> to see how a workflow handles an opt-out, a missing confidence score and conflicting instructions.</p>
 <h2>How do you check whether it works?</h2>
 <p>Keep a set of labelled requests the agent hasn’t seen. Measure correct actions, missed escalations, cost per resolved request and how often a reviewer rewrites the answer. Inspect high-risk misses separately. An average score can hide a single quote sent to the wrong account.</p>
 <div class="note"><strong>See the implementation</strong><p>Our <a href="/n8n-multi-agent-workflow/">three-agent n8n example</a> shows how we separate research, drafting and reply handling. Each step has a different job and a different set of tools.</p></div>
@@ -52,6 +53,7 @@ add('n8n-automation', 'Service', 'n8n workflow automation',
 <p>Yes. Share a redacted workflow export and one example of a failed run. We trace the last successful step, reproduce the failure with test records and check what happens on a retry. We can separate fixes to the existing flow from changes that need a new design.</p>
 <h2>What do we own afterwards?</h2>
 <p>The workflow runs in an account you or your client controls. We hand over the export, a field map, credential setup instructions, an alert destination and a recovery checklist. The scope identifies who will maintain the host and who will respond to failures.</p>
+<p>Try our <a href="/n8n-lead-routing-template/">free n8n lead routing templates</a> to test account matches and AI replies without live credentials.</p>
 <h2>Where does AI fit?</h2>
 <p>AI can extract details from a long brief or classify an incoming reply. Validate that output before updating a record. Our <a href="/n8n-multi-agent-workflow/">published example</a> shows where the model hands a structured result back to the workflow.</p>
 """, ['hubspot-vs-n8n','n8n-multi-agent-workflow','hubspot-automation','automation-roi-calculator'])
@@ -66,10 +68,11 @@ add('hubspot-automation', 'Service', 'HubSpot & CRM integration',
 <p>Two rules may both apply. An existing customer in London might qualify for a new regional sales queue even though an account manager already owns the relationship. If two systems change the owner independently, the last write wins.</p>
 <h2>A sample lead routing policy</h2>
 <p>Write the rules in order. Stop at the first match and record which rule fired. This example assumes account continuity takes priority over geography.</p>
-<ol><li><strong>An owner already exists.</strong> Keep the owner and add a follow-up task if one is needed.</li><li><strong>More than one account matches.</strong> Hold the record for review before changing ownership.</li><li><strong>New sales enquiry with a supported territory.</strong> Assign it to an eligible rep in that territory.</li><li><strong>No match.</strong> Create an exception for the operations team with the missing information.</li></ol>
+<ol><li><strong>The lookup failed or returned multiple accounts.</strong> Hold the record for review before changing ownership.</li><li><strong>One account matches and has an owner.</strong> Keep the owner and add a follow-up task if one is needed.</li><li><strong>New sales enquiry with a supported territory.</strong> Assign it to an eligible rep in that territory.</li><li><strong>No match.</strong> Create an exception for the operations team with the missing information.</li></ol>
 <div class="note"><strong>Read the routing code</strong><p>The <a href="https://github.com/binary-exe/revops-autopilot-mvp/blob/d7c60b8e7fbe752623d73e2fccd152c0f6c133d5/apps/worker/src/services/routing-evaluator.ts">RevOps Autopilot evaluator</a> sorts enabled rules by priority, keeps an evaluation log and stops on the first match. The policy above is an example configuration. The evaluator returns an empty action set when no rule matches, so define a fallback explicitly.</p></div>
 <h2>Which fields should sync both ways?</h2>
 <p>Choose one owner per field before wiring up a two-way sync. For example, the CRM can own lifecycle stage while a billing tool owns subscription status. Write back an external ID and define which events should trigger an update to prevent a loop.</p>
+<p><a href="/n8n-lead-routing-template/#crm">Test these rules on 10 fictional CRM records</a> before changing assignments.</p>
 <h2>How do we switch over?</h2>
 <p>Run the proposed rules against a redacted sample. Compare the existing and proposed owner for each record, check exceptions with sales operations and enable writes for one segment first. The handover includes a field map, rule order, exception process and rollback instructions.</p>
 <p>Compare <a href="/hubspot-vs-n8n/">HubSpot workflows and n8n</a> before adding a separate automation platform.</p>
@@ -154,13 +157,50 @@ add('n8n-multi-agent-workflow', 'Article', 'A three-agent n8n workflow',
 </tbody></table></div>
 <h2>Follow one example reply</h2>
 <p>Imagine a contact writes, “I’m away until Monday. Please remove me from your list.” A model might recognise an absence and propose another attempt next week. The opt-out should take priority.</p>
-<p>For a client implementation, we would add this exact conflict to the test set. A passing run marks the contact as suppressed, cancels any pending follow-up and checks suppression again immediately before a send. The public workflow contains separate response branches. This conflict test is a proposed acceptance criterion for a rollout.</p>
+<p>For a client implementation, we would add this exact conflict to the test set. A passing run marks the contact as suppressed, cancels any pending follow-up and checks suppression again immediately before a send. The public workflow contains separate response branches. Our <a href="/n8n-lead-routing-template/#replies">standalone reply routing test</a> checks the decision. A rollout still needs to verify the actual cancellation and suppression writes.</p>
 <h2>What stays outside the AI agent?</h2>
 <p>Keep duplicate detection, required fields, permission checks and the final decision to send in explicit workflow steps. A structured reply can still be wrong. Put the ambiguous cases into a review queue and record the reviewer’s decision.</p>
 <h2>What would you measure?</h2>
 <p>Count duplicate records prevented, incorrect classifications on labelled examples, draft edits and cost per accepted lead. Compare those figures with your manual process. The repository includes modelled costs. It does not establish a customer’s conversion rate or savings.</p>
 <p>Use a test inbox and synthetic records when adapting the design. Leave delivery disabled until the scope, recipients and stop conditions have been reviewed.</p>
 """, ['ai-agent-development','n8n-automation','white-label-ai-development','hubspot-vs-n8n'])
+
+add('n8n-lead-routing-template', 'Article', 'Free n8n routing templates',
+    'Free n8n lead routing templates for CRM and AI replies',
+    'Download two n8n JSON workflows to test CRM lead assignment and AI reply routing. Reproduce 22 synthetic cases without credentials, emails or CRM writes.',
+    'Engineering case studies', 'Test lead routing in n8n before you connect a CRM',
+    'What happens if two accounts match one lead? What if an AI agent wants to follow up after an opt-out? Run these two free workflows to see which rule wins.',
+    """
+<div class="note"><strong>Two standalone n8n templates</strong>
+<p><a href="/templates/crm-routing.json" download>Download CRM lead routing (JSON)</a> &middot; 10 cases</p>
+<p><a href="/templates/ai-reply-routing.json" download>Download AI reply routing (JSON)</a> &middot; 12 cases</p>
+<p>Each file starts manually and contains its own sample records. No signup, API key, live CRM or AI subscription is required.</p></div>
+<h2>How to run the tests</h2>
+<ol><li>Open a blank workflow in n8n. In the workflow menu, import one JSON file from your computer. See <a href="https://docs.n8n.io/workflows/export-import/">n8n's import instructions</a>.</li>
+<li>Run the workflow manually. Open <strong>Check outcomes</strong> and compare the expected and actual decision for each record.</li>
+<li>Try a failure. In <strong>Synthetic cases</strong>, change the first expected outcome to "wrong". Run again. The last node should stop and name the case. Undo the change.</li>
+<li>To test your own policy, add a fictional example with an expected outcome agreed by your operations team. Change <strong>Evaluate policy</strong> separately. Keep customer data out of the test file.</li></ol>
+<h2 id="crm">Case 1. Two accounts match a lead with an owner</h2>
+<p>A UK enquiry arrives with owner O1. The account lookup returns two possible companies. A rule that checks the owner first would keep O1 even though the lookup cannot establish which account they own.</p>
+<p>Our test checks the number of matches first. The same lead with one match keeps O1. With two matches it goes to review. This lets the reviewer resolve the account before a task or notification goes to the wrong team.</p>
+<div class="tablebox"><table><caption>CRM decisions across 10 examples</caption><thead><tr><th scope="col">Decision</th><th scope="col">Cases</th><th scope="col">Reason</th></tr></thead><tbody>
+<tr><td><span class="col-label" aria-hidden="true">Decision</span>Keep owner</td><td><span class="col-label" aria-hidden="true">Cases</span>2</td><td><span class="col-label" aria-hidden="true">Reason</span>One matched account with an owner, even if country is missing</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Decision</span>Regional queue</td><td><span class="col-label" aria-hidden="true">Cases</span>3</td><td><span class="col-label" aria-hidden="true">Reason</span>Unassigned lead with a supported country code</td></tr>
+<tr><td><span class="col-label" aria-hidden="true">Decision</span>Review</td><td><span class="col-label" aria-hidden="true">Cases</span>5</td><td><span class="col-label" aria-hidden="true">Reason</span>Multiple matches, missing lookup, inconsistent owner or unusable territory</td></tr>
+</tbody></table></div>
+<p>The example maps GB to the UK queue and DE, AT and CH to the DACH queue. Replace those groups with your territories. A missing lookup result is different from a successful lookup with zero matches. Only the second can safely proceed as a new account under this policy.</p>
+<p>Before enabling <a href="/hubspot-automation/">HubSpot assignment</a>, verify that the owner is active, confirm team capacity and check whether a second workflow can overwrite the result. See <a href="/hubspot-vs-n8n/">where HubSpot and n8n should share responsibility</a>.</p>
+<h2 id="replies">Case 2. An opt-out inside an out-of-office reply</h2>
+<p>"I'm away until Monday. Please remove me from your list." Suppose a classifier recommends a follow-up in 14 days with 99% confidence. A separate opt-out flag is also true. Which instruction should win?</p>
+<p>In our <a href="/n8n-multi-agent-workflow/">three-agent pipeline</a>, the reply handler branches on the recommended action. This standalone test adds an independent check before that branch. A known suppression or opt-out wins even when the model appears confident.</p>
+<p>Of 12 synthetic inputs, <strong>four returned suppress, five went to review and one each returned hold, draft and close</strong>. The policy sends conflicting recommendations and missing confidence scores to review. The 0.70 threshold is an example setting. Calibrate it on labelled replies before using it in your own workflow.</p>
+<p>The test supplies the opt-out flag and classifier fields. It cannot tell you whether a model will detect a removal request in real text. A suppress decision here is a label. A live system must also save the suppression, cancel pending follow-ups and check again immediately before delivery.</p>
+<h2>What did we verify?</h2>
+<p>We ran the JavaScript from the downloaded workflows in Node.js with simulated n8n inputs. All 22 decisions matched the expected labels. In each workflow we also changed one expected answer and confirmed that the check failed. These examples test rule order. They do not measure model accuracy, customer outcomes or compatibility with a particular n8n installation.</p>
+<p><a href="/templates/routing-results.csv" download>Download all 22 expected and observed decisions (CSV)</a></p>
+<h2>How would this work with your data?</h2>
+<p>Start with the last lead your team had to reassign. Describe the competing rules, which system owns each field and who should have received it. Leave names and email addresses out. <a href="#contact">Send us that example</a> to scope an <a href="/n8n-automation/">n8n implementation</a>.</p>
+""", ['n8n-automation','hubspot-automation','n8n-multi-agent-workflow','ai-agent-development'])
 
 add('ai-automation-cost', 'Article', 'AI automation costs',
     'AI automation implementation costs and payback',
