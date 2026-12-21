@@ -57,13 +57,46 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -50,
-        -165
+        -650,
+        -115
       ],
       "parameters": {
-        "width": 940,
-        "height": 210,
-        "content": "## Test AI reply decisions against opt-outs\nThe optOut flag is supplied independently. This tests routing after classification. It never reads a mailbox or sends a reply.\n\nRun manually. Inspect Check outcomes for one row per case. Change expected in Synthetic cases to test a failure. Edit Evaluate policy to adapt the rules. Keep fixtures synthetic. No credentials, network calls or writes."
+        "width": 510,
+        "height": 630,
+        "color": 1,
+        "content": "### How it works\nAutomation teams can check what happens when a suggested follow-up conflicts with an opt-out. A manual run loads twelve fictional classifier outputs. The policy checks suppression first, then looks for incomplete or conflicting evidence. The last node compares each decision with its expected label and stops on a mismatch.\n\n### Setup\nImport this file as a new workflow. No accounts, keys or external resources are needed. Run manually, then open Check outcomes. The first record should return suppress even though the suggested action is to reschedule.\n\n### Customization\nChange one expected value in Synthetic cases to wrong and run again to see the failed check. Undo the edit before continuing. Adjust the example confidence threshold in Evaluate policy and add boundary cases. The opt-out flag is an input. This workflow does not detect opt-outs from text, cancel messages, update a suppression list or send mail."
+      }
+    },
+    {
+      "id": "6f16fc3b-a196-49bf-ab25-9622e222ec1f",
+      "name": "Set up the examples",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -65,
+        -90
+      ],
+      "parameters": {
+        "width": 490,
+        "height": 390,
+        "color": 7,
+        "content": "## Set up the examples\nUse fictional inputs and decide what should happen before editing the policy."
+      }
+    },
+    {
+      "id": "98a982b2-041f-4834-a589-74b14fb52634",
+      "name": "Verify the decisions",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        455,
+        -90
+      ],
+      "parameters": {
+        "width": 490,
+        "height": 390,
+        "color": 7,
+        "content": "## Verify the decisions\nCompare each result with its expected label. Open the failing case before changing a rule."
       }
     }
   ],
