@@ -10,6 +10,27 @@ assert.equal(get('Create unsent Gmail draft').parameters.resource,'draft');
 assert.equal(get('Create unsent Gmail draft').parameters.operation,'create');
 assert.equal(workflow.nodes.filter(n=>n.type.endsWith('.gmail')).length,1);
 assert(!workflow.nodes.some(n=>n.credentials));
+// Verify the exact free-tier request contract and fail-closed behavior.
+const classifier=get('Classify reply with Groq');
+assert.equal(classifier.parameters.url,'https://api.groq.com/openai/v1/chat/completions');
+assert.equal(classifier.parameters.authentication,'genericCredentialType');
+assert.equal(classifier.parameters.genericAuthType,'httpHeaderAuth');
+assert.equal(classifier.onError,'continueRegularOutput');
+assert(!classifier.retryOnFail);
+const request=JSON.parse(new Function('$json','return '+classifier.parameters.jsonBody.slice(3,-2))({body:'Fictional test reply'}));
+assert.equal(request.model,'openai/gpt-oss-20b');
+assert.equal(request.messages[1].content,'Fictional test reply');
+assert.equal(request.response_format.type,'json_schema');
+assert.equal(request.response_format.json_schema.strict,true);
+assert(!('store' in request));
+const ctx={matched:true,suppressed:false,optOut:false,classify:true,issue:'',message_id:'fixture',received_at:'2026-12-26T00:00:00Z'};
+const call=(name,response)=>new Function('$input','$',raw(name))({first:()=>({json:response}),all:()=>[{json:response}]},()=>({first:()=>({json:ctx})}))[0].json;
+for(const e of [{error:{statusCode:429,message:'Rate limit'}},{error:{statusCode:401,message:'Unauthorized'}},{error:'timeout'},{choices:[{finish_reason:'length',message:{content:'{}'}}]}]){
+ const decision=call('Apply reply policy',call('Validate model output',e));
+ assert.equal(decision.decision,'review');
+ assert.equal(decision.reason,'model_error_or_refusal');
+}
+console.log('PASS - Groq request contract and 4 failure responses routed to review');
 const reachable=(start,w)=>{
  const seen=new Set();
  function visit(n){if(seen.has(n))return;seen.add(n);assert(get(n,w),n);for(const out of w.connections[n]?.main.flat()||[])visit(out.node)}
@@ -81,8 +102,8 @@ function mock(){
   };
   stub(n.name,"const $json=$input.first().json; const key="+key+"; "+logic[p.sheetName.value]);
  }
- const req=get('Classify reply with OpenAI',w).parameters.jsonBody.slice(3,-2);
- stub('Classify reply with OpenAI',`const $json=$input.first().json;
+ const req=get('Classify reply with Groq',w).parameters.jsonBody.slice(3,-2);
+ stub('Classify reply with Groq',`const $json=$input.first().json;
  const request=JSON.parse(${req});
  if(request.messages[1].content!==$json.body || !request.response_format.json_schema.strict)throw Error('Bad request');
  const id=$json.message_id;
@@ -120,7 +141,7 @@ function inspect(result){
  assert.deepEqual(rows('Reserve draft by message ID').map(r=>r.message_id),['positive','draftfail','quote']);
  assert.deepEqual(rows('Create unsent Gmail draft').map(r=>[r.to,r.thread,r.subject]),['positive','draftfail','quote'].map(id=>[id+'@example.org','thread'+id,'Re: Test']));
  assert.equal(rows('Skip replay').length,1);
- assert.equal(rows('Classify reply with OpenAI').length,14);
+ assert.equal(rows('Classify reply with Groq').length,14);
  console.log('PASS - '+cases.length+' simulated Gmail messages including a replay, failures, holds and opt-outs');
 }
 const arg=process.argv[2];
